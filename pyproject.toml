@@ -11,6 +11,7 @@ dependencies = [
     "pydantic-settings>=2.0",
     "fastapi[standard]>=0.115",
     "requests>=2.31",
+    "pypdf>=7.3",
 ]
 
 [tool.setuptools.packages.find]
