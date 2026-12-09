@@ -12,6 +12,7 @@ dependencies = [
     "fastapi[standard]>=0.115",
     "requests>=2.31",
     "pypdf>=7.3",
+    "sentence-transformers>=6.3",
 ]
 
 [tool.setuptools.packages.find]
