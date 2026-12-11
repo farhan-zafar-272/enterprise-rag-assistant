@@ -1,0 +1,42 @@
+[
+  {
+    "question": "How many days do I have to return a product?",
+    "answerable": true,
+    "expected_keywords": ["14"]
+  },
+  {
+    "question": "How long do refunds take?",
+    "answerable": true,
+    "expected_keywords": ["5"]
+  },
+  {
+    "question": "Do I need a receipt to return an item?",
+    "answerable": true,
+    "expected_keywords": ["receipt"]
+  },
+  {
+    "question": "What should I do if my product arrives damaged?",
+    "answerable": true,
+    "expected_keywords": ["48 hours"]
+  },
+  {
+    "question": "Which email address can I use for return questions?",
+    "answerable": true,
+    "expected_keywords": ["support@acmestore.example"]
+  },
+  {
+    "question": "Do you offer free shipping on returns?",
+    "answerable": false,
+    "expected_keywords": []
+  },
+  {
+    "question": "Do you offer a warranty on electronics?",
+    "answerable": false,
+    "expected_keywords": []
+  },
+  {
+    "question": "What is the capital of France?",
+    "answerable": false,
+    "expected_keywords": []
+  }
+]
