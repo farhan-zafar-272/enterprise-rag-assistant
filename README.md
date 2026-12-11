@@ -1,6 +1,8 @@
 # Enterprise RAG Assistant
 
-A question-answering API over a policy document. It retrieves the most relevant parts of a PDF, asks an LLM to answer only from them, and returns the answer with citations (source file and page number). If the document does not contain the answer, it says "I don't know".
+[![CI](https://github.com/farhan-zafar-272/enterprise-rag-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/farhan-zafar-272/enterprise-rag-assistant/actions/workflows/ci.yml)
+
+A question-answering API over a policy document. It finds the most relevant parts of a PDF, asks an LLM to answer only from them, and returns the answer with citations (source file and page number). If the document does not contain the answer, it says "I don't know".
 
 > The sample document is a fictional policy written for this project (ACME Store). It is not real company data.
 
@@ -23,14 +25,15 @@ flowchart LR
 ## Features
 
 - Reads a PDF page by page and keeps the page number for every chunk
-- Local embeddings (no key needed) and cosine-similarity search
+- Local embeddings (no API key needed) and cosine-similarity search
 - Answers only from retrieved context, with an "I don't know" rule
 - Citations with source file and page number
 - FastAPI endpoints: `GET /health`, `POST /chunk`, `POST /ask`
 - Structured output with Pydantic validation and retry
 - Settings from environment variables and `.env`, validated at startup
-- Offline tests (41), no real LLM calls needed
+- 41 offline tests, no real LLM calls needed
 - Evaluation script with a question set and a generated report
+- Dockerfile, with the image built on every pull request by GitHub Actions
 
 ## Technology Stack
 
@@ -39,6 +42,7 @@ flowchart LR
 - sentence-transformers (`all-MiniLM-L6-v2`) for embeddings
 - Groq API (OpenAI-compatible) for the LLM
 - pytest for tests
+- Docker and GitHub Actions for CI
 
 ## Project Structure
 
@@ -58,6 +62,8 @@ src/app/
 evals/questions.json  # evaluation questions
 docs/evaluation.md    # generated evaluation report
 tests/                # pytest tests
+Dockerfile            # container image
+.github/workflows/ci.yml  # tests and Docker build on every PR
 ```
 
 ## Installation
@@ -123,7 +129,7 @@ Refusal example, for a question the document does not answer:
 
 Answer: `I don't know.`
 
-Ask the CLI directly:
+Ask from the command line:
 
 ```bash
 python -m app.ask "What is a list in Python?"
@@ -136,8 +142,6 @@ python -m app.ask "What is a list in Python?"
 ![Refusal when the document has no answer](docs/ask-refusal.png)
 
 ## Evaluation
-
-Run the evaluation:
 
 ```bash
 python -m app.evaluate
@@ -157,6 +161,14 @@ pytest -q
 
 Tests do not call the real LLM or download the embedding model. They use fake models and fake indexes.
 
+## Docker
+
+```bash
+docker build -t enterprise-rag-assistant .
+```
+
+The image is built by GitHub Actions on every pull request. The `.env` file and `data/` folder are excluded from the image, so secrets and documents are not baked in. The image is not run locally in this project.
+
 ## Limitations
 
 - The sample PDF is fictional and very small (one page).
@@ -165,8 +177,8 @@ Tests do not call the real LLM or download the embedding model. They use fake mo
 - Retrieval always returns 3 chunks, even when they are not relevant. Citations may show chunks the model did not use.
 - Chunks are cut by characters, so some sentences are split across chunks.
 - Evaluation is small and keyword-based.
+- The Docker image is built in CI but not run locally.
 - No authentication or rate limiting.
-- Docker is not set up yet.
 
 ## Next Steps
 
@@ -174,7 +186,7 @@ Tests do not call the real LLM or download the embedding model. They use fake mo
 - Cut chunks at sentence boundaries and add a similarity threshold.
 - Store vectors in PostgreSQL with pgvector.
 - Add a larger evaluation set with a human review step.
-- Dockerize and deploy.
+- Add authentication and rate limiting.
 
 ## Author
 
